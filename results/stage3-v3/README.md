@@ -1,7 +1,8 @@
 # Stage 3 v3: the fixed-flux stationarity, remeasured
 
-**Status: declared, not yet run.** The method, the gates and the readings below were committed
-before the run. The results will be added below them, and nothing above the results will change.
+**Status: run 2026-11-23, results below.** The method, the gates and the readings were committed
+before the run (486554c). Nothing above the results has changed apart from this line. Both gates
+pass, and the hypothesis is met.
 
 Stage 3 ([results/stage3-thermal](../stage3-thermal/README.md), release `stage3-v1`) left one gate
 failed: G3's stationarity for the fixed first-wall flux. The polished optimum read −1.8e-6
@@ -58,3 +59,37 @@ As in v1 and Stage 2, the h and 2h readings carry the h² truncation and are rep
 v1, and of its optimum b/a 0.2812 (polish) and 0.2839 (optimizer), is not rewritten. A shift of
 3e-6 is far inside G4's 0.3 % mesh change. No release or tag is made for this study for now; its
 record is this folder at its commit.
+
+## Results
+
+**Run:** 2026-11-23 · **LMhdX** 1.11.0 (`4e1b6b3`, `src` clean) · **Python** 3.10.21 · **JAX** 0.6.2 ·
+**NumPy** 2.2.6 · **SOLVAX** 0.19.0 · CPU, WSL2 · 19 profiles in 4.6 minutes. The record is
+[results.json](results.json).
+
+| | v1's polished point | After one Newton step |
+|:--|--:|--:|
+| `w` = ln b/a | −1.2688347504 | −1.2688322009 |
+| b/a | 0.28115905 | 0.28115977 |
+| W | 0.46043121261020 | 0.46043121260500 |
+| `(dW/dw)/W`, Richardson (gated) | −1.80e-6 | **−1.7e-10** |
+| `(dW/dw)/W`, h/10 (gated) | −1.93e-6 | **−1.27e-7** |
+| `(dW/dw)/W`, h and 2h (reported) | −1.44e-5, −5.22e-5 | −1.26e-5, −5.04e-5 |
+| `W''/W`, from the h points | 0.70634 | 0.70634 |
+
+| Gate | Value | Verdict |
+|:--|:--|:--|
+| C0, v1 reproduced | 0 (bit for bit) | pass (1e-12) |
+| G3, stationarity at the refined point | −1.7e-10 (Richardson), −1.27e-7 (h/10), one step | pass (1e-6) |
+
+- *Hypothesis:* met. One Newton step meets G3. The point moves by 2.55e-6 in `w`, as declared:
+  b/a by 2.55e-6 of itself and W by −1.1e-11.
+- The h/10 reading's −1.27e-7 is its own h² truncation: 1/100 of the h reading's departure from
+  the Richardson value.
+- So v1's failure was the quartic polish's placement of the minimum, 2.55e-6 short in `w`. It was
+  not the optimum and not a floor in the readings.
+
+**What it changes.**
+- v1's fixed-flux optimum is stationary to Stage 2's tolerance once the polished point is refined.
+- The refinement moves the optimum's b/a from 0.281159 to 0.281160.
+- v1's record is unchanged: G3 there reads as it did, a fail of its polish.
+- LMhdX's plan step 5.5 drops its "Remains" item.

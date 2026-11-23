@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "study": "stage3-v3",
+    "duct_opt_sha": "486554c181d4547da54b2edb7e9568f037cd5e8e",
+    "lmhdx_sha": "4e1b6b3ba1ccd703d4f2102f6fb5108b5cf00077",
+    "lmhdx_src_clean": true,
+    "lmhdx_installed_version": "1.11.0",
+    "v1_record": "results/stage3-thermal/results.json (release stage3-v1)",
+    "v1_duct_opt_sha": "3910a0756e6100dbb938ec27f3cc315dc62abd78",
+    "python": "3.10.21",
+    "jax": "0.6.2",
+    "numpy": "2.2.6",
+    "solvax": "0.19.0",
+    "profiles_evaluated": 19,
+    "time_s": 276.36736946099995
+  },
+  "inputs": {
+    "framing": "flux",
+    "v1_optimum_w": -1.2590864829140527,
+    "family_centre_beta": 0.2839132676920766,
+    "newton_steps_max": 2
+  },
+  "gates_fixed": {
+    "C0_v1_reproduced_rel": 1e-12,
+    "G3_stationarity_rel": 1e-06
+  },
+  "v1_polish": {
+    "interior": true,
+    "w_star": -1.2688347504217705,
+    "beta_star": 0.28115905143879855,
+    "value_star": 0.46043121261019526,
+    "dW_dw_rel_h": -1.4406473550061769e-05,
+    "dW_dw_rel_2h": -5.2223404372091866e-05,
+    "dW_dw_rel_small": -1.9287282604146144e-06,
+    "dW_dw_rel_richardson": -1.8008299427184033e-06,
+    "delta": 0.05,
+    "h": 0.01
+  },
+  "polish_repeated": {
+    "interior": true,
+    "w_star": -1.2688347504217705,
+    "beta_star": 0.28115905143879855,
+    "value_star": 0.46043121261019526,
+    "dW_dw_rel_h": -1.4406473550061769e-05,
+    "dW_dw_rel_2h": -5.2223404372091866e-05,
+    "dW_dw_rel_small": -1.9287282604146144e-06,
+    "dW_dw_rel_richardson": -1.8008299427184033e-06,
+    "delta": 0.05,
+    "h": 0.01
+  },
+  "points": [
+    {
+      "w": -1.2688347504217705,
+      "beta": 0.28115905143879855,
+      "W": 0.46043121261019526,
+      "dW_dw_rel_h": -1.4406473550061769e-05,
+      "dW_dw_rel_2h": -5.2223404372091866e-05,
+      "dW_dw_rel_small": -1.9287282604146144e-06,
+      "dW_dw_rel_richardson": -1.8008299427184033e-06,
+      "d2W_dw2_rel_h": 0.7063419513770712
+    },
+    {
+      "w": -1.2688322009060025,
+      "beta": 0.2811597682591473,
+      "W": 0.46043121260500103,
+      "dW_dw_rel_h": -1.2605615015875896e-05,
+      "dW_dw_rel_2h": -5.042196198596834e-05,
+      "dW_dw_rel_small": -1.2671707369957468e-07,
+      "dW_dw_rel_richardson": -1.6602584508115052e-10,
+      "d2W_dw2_rel_h": 0.7063401520739908
+    }
+  ],
+  "shift": {
+    "w": 2.5495157680577307e-06,
+    "beta_rel": 2.549519018124613e-06,
+    "W_rel": -1.128119819782114e-11
+  },
+  "gates": {
+    "C0_v1_reproduced": {
+      "value": 0.0,
+      "limit": 1e-12,
+      "pass": true
+    },
+    "G3_stationarity_refined": {
+      "richardson": -1.6602584508115052e-10,
+      "h_over_10": -1.2671707369957468e-07,
+      "limit": 1e-06,
+      "newton_steps": 1,
+      "pass": true
+    }
+  }
+}
