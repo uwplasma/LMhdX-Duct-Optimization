@@ -1,6 +1,6 @@
 """Stage 3: the thermal design of Case P (LMhdX plan step 5.5; results/stage3-thermal/README.md).
 
-Derivation. LMhdX's thermally fully developed duct (``lmhdx.thermal.developed_heat``) solves
+Derivation. HARTMAX's thermally fully developed duct (``hartmax.thermal.developed_heat``) solves
 ``rho c_p u gamma = k lap(theta)`` on the cross-section, with ``gamma`` the axial gradient from the heat
 balance ``rho c_p gamma Q = P / L``. The velocity is ``u = Q u_hat``, with ``u_hat`` the shape of the flow
 at unit flow rate. So ``u gamma = u_hat P / (rho c_p L)`` does not depend on ``Q``, and neither does the
@@ -28,10 +28,9 @@ from dataclasses import dataclass
 import jax
 import jax.numpy as jnp
 import numpy as np
-from lmhdx.fully_developed import channel_flow_rate
-from lmhdx.grid import CENTER, PERIODIC, BoundaryCondition, Field
-from lmhdx.steady import solve_steady_state
-from lmhdx.thermal import ThermalProblem, developed_heat, thermal_boundary
+from hartmax.grid import CENTER, PERIODIC, BoundaryCondition, Field
+from hartmax.steady import channel_flow_rate, solve_steady_state
+from hartmax.thermal import ThermalProblem, developed_heat, thermal_boundary
 
 from .cases import PBLI, CaseP
 from .physics import _build_problem, mesh_key

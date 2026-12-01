@@ -4,7 +4,7 @@ staggered core (branch optimization/duct-poc = main + PR #156).
 
 See stage_2_plan.txt (repo root) for the full derivation, literature and exit
 criteria this script implements (Section 5, steps 0.1-0.9). Scratch code:
-not part of any PR, no changes to src/lmhdx.
+not part of any PR, no changes to the solver package.
 
 STAGE-BASED, CHECKPOINTED. This sandbox does not keep a detached background
 process alive between conversation turns (its VM is recycled between them),
@@ -17,7 +17,7 @@ every stage is done, ``--finalize`` assembles results/stage2/results.json
 for duct_opt_figures.py. DUCTOPT_RESULTS=<dir> sends the checkpoint and results.json to
 another folder instead.
 
-    export PYTHONPATH=.:/path/to/LMhdX     # this repo and the LMhdX checkout (validation/)
+    export PYTHONPATH=.:/path/to/HARTMAX   # this repo and the HARTMAX checkout (validation/)
     python -u duct_optimization_poc.py --list
     python -u duct_optimization_poc.py --stage <name>
     python -u duct_optimization_poc.py --finalize
@@ -46,8 +46,8 @@ import jax  # noqa: E402
 
 jax.config.update("jax_enable_x64", True)
 
+import hartmax  # noqa: E402
 import jax.numpy as jnp  # noqa: E402
-import lmhdx  # noqa: E402
 import numpy as np  # noqa: E402
 import solvax  # noqa: E402
 
@@ -138,6 +138,13 @@ RAMP_HA = (50.0, 200.0)
 RAMP_GAMMAS = (0.02, 0.05, 0.1, 0.2, 0.5, 1.0, 2.0)  # delta k a sqrt(Ha), 2.5 definition, ramp delta 0.2
 RAMP_REFINE = (1.0, 2.0)
 RAMP_S_STAR = 2.09  # beta* sqrt(Ha*) of the design law (Tier 0, uniform field)
+
+
+def _hartmax_version() -> str:
+    try:
+        return importlib.metadata.version("hartmax")
+    except importlib.metadata.PackageNotFoundError:  # a checkout on PYTHONPATH, not installed
+        return "unknown"
 
 
 def _git_sha(repo: Path) -> str:
@@ -595,10 +602,9 @@ def ramp_summary(rows: list[dict]) -> dict:
 
 def stage_case_p_correction() -> None:
     print("Case P exact 1/R field correction...", flush=True)
-    from lmhdx.core3d import ChannelProblem, ImposedField
-    from lmhdx.fully_developed import channel_cross_section_weights, channel_flow_rate
-    from lmhdx.grid import PERIODIC, BoundaryCondition, Grid, uniform_faces, wall_resolving_faces
-    from lmhdx.steady import solve_steady_state
+    from hartmax.core3d import ChannelProblem, ImposedField
+    from hartmax.grid import PERIODIC, BoundaryCondition, Grid, uniform_faces, wall_resolving_faces
+    from hartmax.steady import channel_cross_section_weights, channel_flow_rate, solve_steady_state
 
     cp = cases.case_p()
     ckpt = checkpoint.load()
@@ -751,8 +757,9 @@ def finalize() -> None:
     results = {
         "meta": {
             "git_sha": _git_sha(REPO_ROOT),  # this repo: the study code that ran
-            "lmhdx_git_sha": _git_sha(Path(lmhdx.__file__).resolve().parents[2]),
-            "lmhdx_version": importlib.metadata.version("lmhdx"),
+            # The key names stay those of the LMhdX runs, so old and new results read the same.
+            "lmhdx_git_sha": _git_sha(Path(hartmax.__file__).resolve().parents[2]),
+            "lmhdx_version": _hartmax_version(),
             "jax_version": jax.__version__,
             "solvax_version": solvax.__version__,
             "python_version": platform.python_version(),
@@ -903,7 +910,7 @@ def main():
         parser.error("pass --stage NAME, --list, --status or --finalize")
 
     print(
-        f"lmhdx {importlib.metadata.version('lmhdx')}, JAX {jax.__version__}, SOLVAX {solvax.__version__}",
+        f"hartmax {_hartmax_version()}, JAX {jax.__version__}, SOLVAX {solvax.__version__}",
         flush=True,
     )
     print(f"host: {platform.platform()}, python {platform.python_version()}", flush=True)

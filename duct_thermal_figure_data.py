@@ -25,8 +25,8 @@ jax.config.update("jax_enable_x64", True)
 
 import jax.numpy as jnp  # noqa: E402
 import numpy as np  # noqa: E402
-from lmhdx.core3d import ChannelProblem, zero_velocity  # noqa: E402
-from lmhdx.grid import (  # noqa: E402
+from hartmax.core3d import ChannelProblem, zero_velocity  # noqa: E402
+from hartmax.grid import (  # noqa: E402
     CENTER,
     DIRICHLET,
     NEUMANN,
@@ -36,7 +36,7 @@ from lmhdx.grid import (  # noqa: E402
     Grid,
     uniform_faces,
 )
-from lmhdx.thermal import (  # noqa: E402
+from hartmax.thermal import (  # noqa: E402
     ThermalProblem,
     advance_thermal,
     build_thermal_step,

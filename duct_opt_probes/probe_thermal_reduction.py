@@ -15,11 +15,10 @@ import numpy as np
 jax.config.update("jax_enable_x64", True)
 
 import jax.numpy as jnp  # noqa: E402
-from lmhdx.core3d import ChannelProblem  # noqa: E402
-from lmhdx.fully_developed import channel_flow_rate  # noqa: E402
-from lmhdx.grid import CENTER, PERIODIC, BoundaryCondition, Field, Grid  # noqa: E402
-from lmhdx.steady import solve_steady_state  # noqa: E402
-from lmhdx.thermal import ThermalProblem, developed_heat, thermal_boundary  # noqa: E402
+from hartmax.core3d import ChannelProblem  # noqa: E402
+from hartmax.grid import CENTER, PERIODIC, BoundaryCondition, Field, Grid  # noqa: E402
+from hartmax.steady import channel_flow_rate, solve_steady_state  # noqa: E402
+from hartmax.thermal import ThermalProblem, developed_heat, thermal_boundary  # noqa: E402
 
 from ductopt.cases import case_p  # noqa: E402
 from ductopt.physics import _build_problem, mesh_key  # noqa: E402
