@@ -2,14 +2,14 @@
 pumping-power objective built on top of them.
 
 Derivation (stage_2_plan.txt Section 4.1, re-derived and verified here against
-LMX's own convention). A fully developed Stokes-limit duct of half-width ``a``
+the solver's own convention). A fully developed Stokes-limit duct of half-width ``a``
 along the field, aspect ``beta = b/a``, dynamic viscosity ``mu``, conductivity
 ``sigma`` and field ``B`` obeys
 
     0 = mu * lap(u) + Lorentz(u, B) + F,      F = -dp/dx  (Pa/m)
 
 Nondimensionalising lengths by ``a`` and the velocity by the Poiseuille scale
-``F a^2 / mu`` turns this into LMX's own dimensionless duct problem: half-width
+``F a^2 / mu`` turns this into the solver's own dimensionless duct problem: half-width
 1, density = viscosity = conductivity = 1, field magnitude = Ha = B a
 sqrt(sigma/mu), forcing = 1. Its solution gives ``q(Ha, beta) =
 channel_flow_response(...).flow_per_unit_drive``, the dimensionless flow at
@@ -24,7 +24,7 @@ their numbers to full precision (see stage_2_plan.txt P6/P9).
 
 The mesh a station needs depends on the aspect ratio ``beta`` ALONE, not on the
 physical size ``a`` -- the whole size dependence is absorbed into a traced
-``field_scale`` (LMX's own mechanism), so one mesh per ``beta`` serves every
+``field_scale`` (the solver's own mechanism), so one mesh per ``beta`` serves every
 area a design search visits, as long as it is built for the LARGEST Hartmann
 number that area range can reach (``ha_mesh``, with a small safety margin).
 """
@@ -38,10 +38,9 @@ from dataclasses import dataclass
 import jax
 import jax.monitoring
 import numpy as np
-from lmhdx.core3d import ChannelProblem
-from lmhdx.fully_developed import channel_flow_rate, channel_flow_response
-from lmhdx.grid import PERIODIC, BoundaryCondition, Grid, uniform_faces, wall_resolving_faces
-from lmhdx.steady import solve_steady_state
+from hartmax.core3d import ChannelProblem
+from hartmax.grid import PERIODIC, BoundaryCondition, Grid, uniform_faces, wall_resolving_faces
+from hartmax.steady import channel_flow_rate, channel_flow_response, solve_steady_state
 
 _WALL = BoundaryCondition("neumann")
 _MESH_MARGIN = 1.02  # ha_mesh built 2% above the largest Ha a design box can reach

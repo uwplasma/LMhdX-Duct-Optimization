@@ -12,15 +12,15 @@ import numpy as np
 
 jax.config.update("jax_enable_x64", True)
 
-from lmhdx.core3d import ChannelProblem  # noqa: E402
-from lmhdx.fully_developed import channel_flow_response  # noqa: E402
-from lmhdx.grid import (  # noqa: E402  # noqa: E402
+from hartmax.core3d import ChannelProblem  # noqa: E402
+from hartmax.grid import (  # noqa: E402  # noqa: E402
     PERIODIC,
     BoundaryCondition,
     Grid,
     uniform_faces,
     wall_resolving_faces,
 )
+from hartmax.steady import channel_flow_response  # noqa: E402
 
 H = float(sys.argv[1]) if len(sys.argv) > 1 else 100.0
 CELLS = int(sys.argv[2]) if len(sys.argv) > 2 else 48

@@ -17,7 +17,7 @@ import time
 
 import jax
 import numpy as np
-from lmhdx.axial import (
+from hartmax.axial import (
     axial_faces,
     charge_balance,
     mass_balance,
@@ -25,10 +25,9 @@ from lmhdx.axial import (
     pressure_drop,
     solve_open_duct,
 )
-from lmhdx.core3d import ChannelProblem, ImposedField, fringe_field
-from lmhdx.fully_developed import channel_flow_response
-from lmhdx.grid import PERIODIC, BoundaryCondition, Grid, uniform_faces, wall_resolving_faces
-from lmhdx.steady import solve_steady_state
+from hartmax.core3d import ChannelProblem, ImposedField, fringe_field
+from hartmax.grid import PERIODIC, BoundaryCondition, Grid, uniform_faces, wall_resolving_faces
+from hartmax.steady import channel_flow_response, solve_steady_state
 
 _WALL = BoundaryCondition("neumann")
 _DELTA = 0.10  # relative field-amplitude modulation, matching P11

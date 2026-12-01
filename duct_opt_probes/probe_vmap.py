@@ -2,8 +2,8 @@ import time
 
 import jax
 import jax.numpy as jnp
-from lmhdx.core3d import duct_problem
-from lmhdx.fully_developed import channel_flow_response
+from hartmax.core3d import duct_problem
+from hartmax.steady import channel_flow_response
 
 jax.config.update("jax_enable_x64", True)
 

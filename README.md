@@ -1,7 +1,9 @@
 # LMhdX Duct Optimization
 
 Optimization studies of liquid-metal blanket ducts, run on
-[LMhdX](https://github.com/uwplasma/LMhdX), the laminar inductionless MHD solver in JAX.
+[HARTMAX](https://github.com/uwplasma/HARTMAX), the laminar inductionless MHD solver in JAX. Before
+2.0 the solver was named LMhdX (package `lmhdx`); the studies below ran on LMhdX versions, and
+their write-ups keep that name.
 This repository holds the study code, the raw results, the figures and tables, and a write-up
 for each study, so the solver repository stays free of them. Its commits are the record of the
 actual runs: each results commit states what ran, against which tolerances, and what came out.
@@ -29,22 +31,20 @@ results/<study>/           results.json, checkpoint.json, figures/, tables/, cap
 
 ## Running
 
-Stage 3 needs LMhdX with its thermal module (`lmhdx.thermal`, merged as 47319aa) and ran on that
-commit. The rest of the code needs LMhdX 1.9.0 or later (the module layout of `lmhdx.grid`,
-`lmhdx.fully_developed` and `lmhdx.cases`), installed, with its checkout on `PYTHONPATH`, because
-the spectral reference lives in the checkout's `validation/shercliff.py` rather than in the
+The code runs on HARTMAX 2.0 (Python 3.11 to 3.13), installed, with its checkout on `PYTHONPATH`,
+because the spectral reference lives in the checkout's `validation/shercliff.py` rather than in the
 installed package.
 
 ```bash
-git clone https://github.com/uwplasma/LMhdX.git
-cd LMhdX && uv pip install -e '.[dev]' 'solvax==0.19.0'
+pip install hartmax
+git clone https://github.com/uwplasma/HARTMAX.git
 ```
 
-Stage 2 ran on LMhdX 1.6.0 with Python 3.10.21, JAX 0.6.2 and SOLVAX 0.19.0, on a CPU. From this
-repository:
+Stage 2 ran on LMhdX 1.6.0 with Python 3.10.21, JAX 0.6.2 and SOLVAX 0.19.0, on a CPU. Stage 3 ran
+on LMhdX 47319aa, the commit that merged its thermal module. From this repository:
 
 ```bash
-export PYTHONPATH=.:/path/to/LMhdX
+export PYTHONPATH=.:/path/to/HARTMAX
 python -u duct_optimization_poc.py --list          # every stage and whether it is done
 python -u duct_optimization_poc.py --stage <name>  # run one stage; it checkpoints when it finishes
 python -u duct_optimization_poc.py --finalize      # assemble results/stage2/results.json
@@ -58,14 +58,23 @@ nothing; it reads only `results.json`.
 The code was ported from LMhdX's pre-1.9.0 module names (`lmx`, `lmhdx.bc`, `lmhdx.design`,
 `lmhdx.specs`) with the same import changes LMhdX made to its own copy (LMhdX ea93172). The
 probes in `duct_opt_probes/` are kept as the record of what was measured; their imports were
-ported, but they have not been run again since.
+ported, but they have not been run again since, apart from the cost probe below.
+
+The code was then ported to HARTMAX 2.0: `lmhdx.fully_developed`'s `channel_*` functions are now
+`hartmax.steady`'s, unchanged, and the cost probe's second route, which used the removed
+`make_hartmann_case` and `linear_flow_response`, now solves the same problem with `hartmax.solve`.
+On HARTMAX 2.0 the Stage 2 stages `dlaw_100`, `verify_R_out_2` and `case_p_correction` and the
+Stage 3 stage `reduction` were run again and agree with their records within 3e-9 relative on the
+finite-volume path and 7e-8 on the spectral reference.
 
 ## Provenance
 
 `results.json` records the code that produced it in `meta`. Stage 2 ran while the study code still
 lived in LMhdX, so its `git_sha` (d665151) is an LMhdX commit on `stage2/port-fix`. From this
 repository on, `git_sha` is this repository's commit and `lmhdx_git_sha` and `lmhdx_version` name
-the solver.
+the solver. Runs on HARTMAX 2.0 keep these key names (and Stage 3's `lmhdx_*` keys), so old and
+new results read the same; there they name the HARTMAX commit and version, and the version is
+`unknown` when HARTMAX is on `PYTHONPATH` without being installed.
 
 The study's history up to 2026-09-29 was carried over from LMhdX's `stage2/port-fix` branch
 (`examples/scratch/`) with `git subtree split`, so those commits have new hashes here. Their
@@ -89,4 +98,4 @@ messages cite the original hashes:
 
 ## License
 
-MIT, as for LMhdX, from which this code was carried over. See [LICENSE](LICENSE).
+MIT, as for LMhdX (now HARTMAX), from which this code was carried over. See [LICENSE](LICENSE).

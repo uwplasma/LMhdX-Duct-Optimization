@@ -4,7 +4,7 @@ concept (stage_2_plan.txt Section 5B). Reads ONLY results/stage2/results.json
 a vector PDF, a 300-dpi PNG, a CSV twin of the plotted data, and (for tables)
 a LaTeX booktabs file. Also writes captions.md.
 
-Run with (NumPy and Matplotlib only; no LMhdX needed):
+Run with (NumPy and Matplotlib only; no HARTMAX needed):
     python duct_opt_figures.py
 """
 

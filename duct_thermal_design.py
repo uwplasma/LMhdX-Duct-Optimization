@@ -26,9 +26,8 @@ jax.config.update("jax_enable_x64", True)
 
 import jax.numpy as jnp  # noqa: E402
 import numpy as np  # noqa: E402
-from lmhdx.core3d import ChannelProblem, energy_budget, zero_velocity  # noqa: E402
-from lmhdx.fully_developed import channel_flow_rate  # noqa: E402
-from lmhdx.grid import (  # noqa: E402
+from hartmax.core3d import ChannelProblem, energy_budget, zero_velocity  # noqa: E402
+from hartmax.grid import (  # noqa: E402
     CENTER,
     DIRICHLET,
     NEUMANN,
@@ -38,8 +37,8 @@ from lmhdx.grid import (  # noqa: E402
     Grid,
     uniform_faces,
 )
-from lmhdx.steady import solve_steady_state  # noqa: E402
-from lmhdx.thermal import (  # noqa: E402
+from hartmax.steady import channel_flow_rate, solve_steady_state  # noqa: E402
+from hartmax.thermal import (  # noqa: E402
     ThermalProblem,
     advance_thermal,
     build_thermal_step,
@@ -102,6 +101,13 @@ def strict(node):
 
 def _save(path: tuple, value) -> None:
     checkpoint.set_key(path, strict(value))
+
+
+def _hartmax_version() -> str:
+    try:
+        return importlib.metadata.version("hartmax")
+    except importlib.metadata.PackageNotFoundError:  # a checkout on PYTHONPATH, not installed
+        return "unknown"
 
 
 def _git_sha(repo: Path) -> str:
@@ -496,22 +502,23 @@ def finalize() -> None:
     missing = [s for s in STAGES if not _done(ckpt, s)]
     if missing:
         raise SystemExit(f"stages missing: {missing}")
-    import lmhdx
+    import hartmax
 
-    lmhdx_repo = Path(lmhdx.__file__).resolve().parents[2]
+    solver_repo = Path(hartmax.__file__).resolve().parents[2]
 
-    def lmhdx_status(*paths: str) -> str:
+    def solver_status(*paths: str) -> str:
         command = ["git", "status", "--porcelain", "--untracked-files=no", "--", *paths]
-        return subprocess.run(command, cwd=lmhdx_repo, capture_output=True, text=True).stdout.strip()
+        return subprocess.run(command, cwd=solver_repo, capture_output=True, text=True).stdout.strip()
 
     meta = {
         "study": "stage3-thermal",
         "duct_opt_sha": _git_sha(REPO_ROOT),
         # The package metadata of an editable install keeps its install-time version; the SHA is the code that ran.
-        "lmhdx_sha": _git_sha(lmhdx_repo),
-        "lmhdx_src_clean": not lmhdx_status("src"),  # the package that ran
-        "lmhdx_tracked_tree_clean": not lmhdx_status(),  # its docs and scripts too
-        "lmhdx_installed_version": importlib.metadata.version("lmhdx"),
+        # The lmhdx_* key names stay those of the LMhdX runs; from HARTMAX 2.0 they name the hartmax package.
+        "lmhdx_sha": _git_sha(solver_repo),
+        "lmhdx_src_clean": not solver_status("src"),  # the package that ran
+        "lmhdx_tracked_tree_clean": not solver_status(),  # its docs and scripts too
+        "lmhdx_installed_version": _hartmax_version(),
         "note": "The stages ran on the working tree that duct_opt_sha records, except the size of the compiled-film "
         "cache (ductopt.thermal._compiled_film): 48 for reduction and landscape, 16 for the optimum stages, 8 after. "
         "The cache holds compiled programs only and changes no number.",

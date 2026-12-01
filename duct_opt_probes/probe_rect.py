@@ -16,16 +16,15 @@ import numpy as np
 
 jax.config.update("jax_enable_x64", True)
 
-from lmhdx.core3d import ChannelProblem, duct_problem  # noqa: E402
-from lmhdx.fully_developed import channel_flow_response  # noqa: E402
-from lmhdx.grid import (  # noqa: E402  # noqa: E402
+from hartmax.core3d import ChannelProblem, duct_problem  # noqa: E402
+from hartmax.grid import (  # noqa: E402  # noqa: E402
     PERIODIC,
     BoundaryCondition,
     Grid,
     uniform_faces,
     wall_resolving_faces,
 )
-from lmhdx.steady import solve_steady_state  # noqa: E402
+from hartmax.steady import channel_flow_response, solve_steady_state  # noqa: E402
 from validation.shercliff import flow_rate  # noqa: E402
 
 HA_MAX = 300.0
